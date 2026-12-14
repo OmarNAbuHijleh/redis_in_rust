@@ -10,11 +10,15 @@ fn main() {
     for stream in listener.incoming() {
         match stream {
             Ok(_stream) => {
-                println!("accepted new connection");
+                stream_response();
             }
             Err(e) => {
                 println!("error: {}", e);
             }
         }
     }
+}
+
+fn stream_response() {
+    println!("PONG");
 }
