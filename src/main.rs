@@ -1,6 +1,6 @@
 #![allow(unused_imports)]
 use std::net::{TcpListener, TcpStream};
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::thread;
 
 
@@ -14,9 +14,6 @@ fn main() {
         match stream {
             Ok(mut _stream) => {
                 thread::spawn(|| {process_stream(_stream)});
-
-                // write!(_stream, "+PONG\r\n");
-                // println!("PONG");
             }
             Err(e) => {
                 println!("error: {}", e);
@@ -28,8 +25,22 @@ fn main() {
 fn process_stream(mut stream: TcpStream) {
     while true {
         let mut reader = BufReader::new(&stream);
-        let mut our_string = String::new();
-        reader.read_line(&mut our_string);
+        let mut buffer = Vec::new();
+        reader.read_to_end(&mut buffer);
+        parse_resp(buffer);
         write!(stream, "+PONG\r\n");
     }
+}
+
+fn parse_resp(input_buffer: Vec<u8>) -> Vec<String> {
+    // The second byte is going to be a value we can parse into an integer containing the number of commands we'll have in this statement
+    let response_vec = Vec::<String>::new();
+    if input_buffer[0].to_string() != "*" {
+        panic!();
+    }
+    println!("{:?}", input_buffer);
+
+
+
+    return response_vec;
 }
