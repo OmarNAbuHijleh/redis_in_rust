@@ -11,7 +11,7 @@ fn main() {
     for stream in listener.incoming() {
         match stream {
             Ok(mut _stream) => {
-                write!(_stream, "PONG");
+                write!(_stream, "+PONG\r\n");
                 println!("PONG");
             }
             Err(e) => {
