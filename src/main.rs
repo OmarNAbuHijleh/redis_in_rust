@@ -13,6 +13,7 @@ fn main() {
     for stream in listener.incoming() {
         match stream {
             Ok(mut _stream) => {
+                println!("processing stream");
                 thread::spawn(|| {process_stream(_stream)});
             }
             Err(e) => {
@@ -27,6 +28,7 @@ fn process_stream(mut stream: TcpStream) {
         let mut reader = BufReader::new(&stream);
         let mut buffer = Vec::new();
         reader.read_to_end(&mut buffer);
+        println!("About to parse");
         parse_resp(buffer);
         write!(stream, "+PONG\r\n");
     }
@@ -34,10 +36,8 @@ fn process_stream(mut stream: TcpStream) {
 
 fn parse_resp(input_buffer: Vec<u8>) -> Vec<String> {
     // The second byte is going to be a value we can parse into an integer containing the number of commands we'll have in this statement
+    println!("About to parse (inside function)");
     let response_vec = Vec::<String>::new();
-    // if input_buffer[0].to_string() != "*" {
-    //     panic!();
-    // }
     println!("{:?}", input_buffer);
 
 
