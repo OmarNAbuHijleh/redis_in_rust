@@ -1,5 +1,6 @@
 #![allow(unused_imports)]
-use std::net::TcpListener;
+use std::net::{TcpListener, TcpStream};
+use std::io::Write;
 
 fn main() {
     // You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -9,16 +10,13 @@ fn main() {
 
     for stream in listener.incoming() {
         match stream {
-            Ok(_stream) => {
-                stream_response();
+            Ok(mut _stream) => {
+                write!(_stream, "PONG");
+                println!("PONG");
             }
             Err(e) => {
                 println!("error: {}", e);
             }
         }
     }
-}
-
-fn stream_response() {
-    println!("PONG");
 }
