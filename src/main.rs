@@ -35,9 +35,9 @@ fn process_stream(mut stream: TcpStream) {
 fn parse_resp(input_buffer: Vec<u8>) -> Vec<String> {
     // The second byte is going to be a value we can parse into an integer containing the number of commands we'll have in this statement
     let response_vec = Vec::<String>::new();
-    if input_buffer[0].to_string() != "*" {
-        panic!();
-    }
+    // if input_buffer[0].to_string() != "*" {
+    //     panic!();
+    // }
     println!("{:?}", input_buffer);
 
 
