@@ -1,6 +1,6 @@
 #![allow(unused_imports)]
 use std::net::{TcpListener, TcpStream};
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 
 fn main() {
     // You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -19,4 +19,11 @@ fn main() {
             }
         }
     }
+}
+
+fn parse_input_stream(stream: &mut TcpStream) {
+    let mut reader = BufReader::new(&*stream);
+    let mut our_string = String::new();
+    reader.read_line(&mut our_string);
+    write!(stream, "+PONG\r\n");
 }
