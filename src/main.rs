@@ -11,7 +11,7 @@ fn main() {
     for stream in listener.incoming() {
         match stream {
             Ok(mut _stream) => {
-                parse_input_stream(&mut _stream);
+                parse_input_stream(_stream);
                 // write!(_stream, "+PONG\r\n");
                 // println!("PONG");
             }
@@ -22,9 +22,11 @@ fn main() {
     }
 }
 
-fn parse_input_stream(stream: &mut TcpStream) {
-    let mut reader = BufReader::new(&*stream);
-    let mut our_string = String::new();
-    reader.read_line(&mut our_string);
-    write!(stream, "+PONG\r\n");
+fn parse_input_stream(mut stream: TcpStream) {
+    while true {
+        let mut reader = BufReader::new(&stream);
+        let mut our_string = String::new();
+        reader.read_line(&mut our_string);
+        write!(stream, "+PONG\r\n");
+    }
 }
